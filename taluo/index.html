@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>塔罗抽卡（大阿尔卡纳）</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas class="starfield" id="starfield" aria-hidden="true"></canvas>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <div class="brand__badge" aria-hidden="true">✦</div>
+          <div>
+            <h1 class="brand__title">塔罗抽卡</h1>
+            <p class="brand__subtitle">单张抽取 · 正/逆位 · 解牌 · 重新抽卡</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="main" id="app">
+        <section class="panel">
+          <div class="panel__top">
+            <div class="panel__hint" id="hintText">
+              先在心里默念一个问题，然后点击下方按钮抽一张牌。
+            </div>
+            <div class="panel__actions">
+              <button class="btn btn--primary" id="drawBtn" type="button">抽一张牌</button>
+              <button class="btn btn--primary" id="drawThreeBtn" type="button">抽三张（过去/现在/未来）</button>
+              <button class="btn" id="resetBtn" type="button" disabled>重新抽卡</button>
+              <button class="btn" id="copyBtn" type="button" disabled>复制解读</button>
+            </div>
+          </div>
+
+          <div class="panel__content">
+            <div class="cardSlot" aria-live="polite">
+              <div class="deck" id="deckView">
+                <div class="deck__stack" aria-hidden="true">
+                  <div class="deck__card deck__card--a"></div>
+                  <div class="deck__card deck__card--b"></div>
+                  <div class="deck__card deck__card--c"></div>
+                </div>
+                <div class="deck__text">
+                  <div class="deck__title">牌堆</div>
+                  <div class="deck__sub">点击上方按钮抽牌</div>
+                </div>
+              </div>
+
+              <div class="cardSpread" id="spreadView" hidden>
+                <div class="spreadCard">
+                  <div class="spreadCard__label">过去</div>
+                  <div class="tarotCard tarotCard--empty spreadCard__card" id="cardViewPast">
+                    <div class="tarotCard__inner">
+                      <div class="tarotCard__frame">
+                        <div class="tarotCard__sigil">✧</div>
+                        <div class="tarotCard__name">尚未抽牌</div>
+                        <div class="tarotCard__meta">—</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="spreadCard">
+                  <div class="spreadCard__label">现在</div>
+                  <div class="tarotCard tarotCard--empty spreadCard__card" id="cardViewPresent">
+                    <div class="tarotCard__inner">
+                      <div class="tarotCard__frame">
+                        <div class="tarotCard__sigil">✧</div>
+                        <div class="tarotCard__name">尚未抽牌</div>
+                        <div class="tarotCard__meta">—</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="spreadCard">
+                  <div class="spreadCard__label">未来</div>
+                  <div class="tarotCard tarotCard--empty spreadCard__card" id="cardViewFuture">
+                    <div class="tarotCard__inner">
+                      <div class="tarotCard__frame">
+                        <div class="tarotCard__sigil">✧</div>
+                        <div class="tarotCard__name">尚未抽牌</div>
+                        <div class="tarotCard__meta">—</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tarotCard tarotCard--empty" id="cardView" hidden>
+                <div class="tarotCard__inner">
+                  <div class="tarotCard__frame">
+                    <div class="tarotCard__sigil">✧</div>
+                    <div class="tarotCard__name" id="cardName">尚未抽牌</div>
+                    <div class="tarotCard__meta" id="cardMeta">点击“抽一张牌”开始</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="reading" id="readingView" hidden>
+              <div class="reading__header">
+                <h2 class="reading__title">解牌</h2>
+                <div class="reading__chips" id="keywordChips"></div>
+              </div>
+
+              <div class="reading__body">
+                <div class="reading__block">
+                  <div class="reading__label">含义</div>
+                  <div class="reading__text" id="meaningText"></div>
+                </div>
+                <div class="reading__block">
+                  <div class="reading__label">建议</div>
+                  <div class="reading__text" id="adviceText"></div>
+                </div>
+              </div>
+
+              <div class="reading__footer" id="readingFooter"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer__text">
+          提示：解读仅供娱乐与自我反思。数据内置于本地，无需联网。
+        </div>
+      </footer>
+    </div>
+
+    <script src="./tarotData.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
